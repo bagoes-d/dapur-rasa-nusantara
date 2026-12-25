@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN SYSTEM — Dapur Rasa Nusantara
+   Primary  : #4A2C22 (dark brown)
+   Secondary: #B85C38 (terracotta)
+   Background: #FFF8EF (cream)
+   Accent   : #78866B (sage)
+   ============================================ */
+@theme {
+  --color-primary: #4a2c22;
+  --color-primary-dark: #37211b;
+  --color-primary-light: #6b4638;
+  --color-secondary: #b85c38;
+  --color-secondary-dark: #9a4a2a;
+  --color-secondary-light: #f4ddd0;
+  --color-cream: #fff8ef;
+  --color-sand: #f7ecdc;
+  --color-sage: #78866b;
+  --color-sage-dark: #5c6b51;
+  --color-sage-light: #eef1e4;
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream font-body text-primary antialiased;
+}
+
+::selection {
+  background-color: #b85c38;
+  color: #fff8ef;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fff8ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9c2ab;
+  border-radius: 9999px;
+  border: 2px solid #fff8ef;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b85c38;
+}
+
+/* ---------- Animasi reveal saat scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Pola dekoratif ---------- */
+.pattern-dots {
+  background-image: radial-gradient(rgba(184, 92, 56, 0.16) 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.pattern-diamonds {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='%23b85c38' fill-opacity='0.08'%3E%3Cpath d='M14 4l6 10-6 10-6-10z'/%3E%3Cpath d='M42 4l6 10-6 10-6-10z'/%3E%3Cpath d='M14 32l6 10-6 10-6-10z'/%3E%3Cpath d='M42 32l6 10-6 10-6-10z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.pattern-diamonds-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='%23fff8ef' fill-opacity='0.07'%3E%3Cpath d='M14 4l6 10-6 10-6-10z'/%3E%3Cpath d='M42 4l6 10-6 10-6-10z'/%3E%3Cpath d='M14 32l6 10-6 10-6-10z'/%3E%3Cpath d='M42 32l6 10-6 10-6-10z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.pattern-map-grid {
+  background-image:
+    linear-gradient(rgba(74, 44, 34, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 44, 34, 0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* ---------- Animasi kecil ---------- */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.animate-ping-soft {
+  animation: ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-zoom-in {
+  animation: zoom-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
